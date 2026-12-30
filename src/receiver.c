@@ -5,6 +5,8 @@
 #include <arpa/inet.h>
 
 int main(int argc, char *argv[]) {
+    setvbuf(stdout, NULL, _IOLBF, 0);   // log por linha mesmo quando redirecionado
+
     if (argc != 2) {
         fprintf(stderr, "Usage: %s <port>\n", argv[0]);
         return 1;

@@ -5,7 +5,8 @@
 #include <arpa/inet.h>
 
 int main(int argc, char *argv[]) {
-    
+    setvbuf(stdout, NULL, _IOLBF, 0);   // log por linha mesmo quando redirecionado
+
     //conta o nome do programa + os 4 argumentos = 5
     if (argc != 5) {
         fprintf(stderr, "Usage: %s <proxy_port> <dest_ip> <dest_port> <discard_size>\n", argv[0]);
